@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030712">
+  <meta name="description" content="Apply for private Nebula Services media library access. Applications open December 21, 2026.">
+  <title>Request Access · Nebula Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .access-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    @media (max-width: 900px) { .access-layout { grid-template-columns: 1fr; } }
+    .btc-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px 24px; margin-top: 24px; }
+    .btc-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .btc-logo { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; background: #f7931a; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; }
+    .btc-addr { font-family: ui-monospace, monospace; font-size: 13px; word-break: break-all; color: var(--text); background: rgba(0,0,0,0.35); border: 1px solid var(--line-strong); border-radius: 10px; padding: 12px 14px; margin-top: 10px; }
+    .req { color: #f87171; margin-left: 3px; font-weight: 700; }
+    .field-error { display: none; margin-top: 8px; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 500; color: #fecaca; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); }
+    .field-error.show { display: block; }
+    .form-group input.is-invalid, .form-group textarea.is-invalid, .form-group select.is-invalid { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18); }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span><span class="word">NEBULA</span><span class="sub">SERVICES</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="services.html">Services & Plans</a>
+        <a href="access.html" class="is-active">Access</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Choose theme" title="Themes"></button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><i aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+  <nav class="nav-drawer" aria-label="Mobile">
+    <a href="services.html">Services & Plans</a>
+    <a href="access.html" class="is-active">Access</a>
+    <a href="support.html">Support</a>
+    <a href="about.html">About</a>
+    <a href="status.html">Status</a>
+    <button type="button" id="themeToggleDrawer" class="drawer-theme-btn">Theme</button>
+  </nav>
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="kicker">Access request</div>
+        <h1>Request private<br>media <span class="grad">access.</span></h1>
+        <p class="lead">Access is limited to approved users. <strong>Applications open December 21, 2026 at 12:00 AM EST.</strong> The initial beta is limited to 50 users. Every application is reviewed, and we may decline requests that do not meet our acceptance standards. For other questions, visit <a class="link" href="support.html">Support</a>.</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:8px">
+      <div class="wrap">
+        <div class="access-layout">
+          <div class="form-card form-locked" id="accessFormCard">
+            <div class="form-locked-overlay" id="accessLockNotice">
+              <div class="kicker">Applications closed</div>
+              <h2>Accepting submissions starting Dec 21, 2026 · 12:00 AM EST</h2>
+              <p>We are finalizing the media server and completing security checks. The form unlocks automatically at launch. We are initially accepting up to 50 beta users; submitting an application does not guarantee acceptance.</p>
+              <p><strong>Limited beta.</strong> We will review applications individually and may decline requests that do not meet our acceptance standards. Places are limited to the first 50 users selected for the beta.</p>
+              <p style="margin-top:14px"><a class="btn btn-ghost" href="index.html#launch">View launch countdown →</a></p>
+            </div>
+            <div class="form-notice" role="note" hidden><strong>Before you submit</strong><span>Your application is usually sent within a few seconds. In some cases, it may take up to one minute. Keep this page open until you see a confirmation message.</span></div>
+            <div class="form-progress" id="formProgress" hidden role="status" aria-live="polite">
+              <div class="form-progress-head"><span class="form-progress-spinner" aria-hidden="true"></span><span class="form-progress-title">Submitting…</span></div>
+              <p class="form-progress-message">Please keep this page open while we submit your form.</p>
+              <div class="form-progress-track" role="progressbar" aria-label="Submission in progress" aria-valuemin="0" aria-valuemax="100"><div class="form-progress-bar"></div></div>
+            </div>
+            <div id="formSuccess" class="form-success" role="status" aria-live="polite"></div>
+            <form id="accessForm" data-ajax-form action="https://formsubmit.co/admin@nebulaservices.live" method="POST" novalidate>
+              <fieldset id="accessFieldset" disabled>
+              <input type="hidden" name="_subject" value="Access Request — Nebula Services">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_next" value="https://nebulaservices.live/access.html?sent=1">
+              <input type="text" name="_honey" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px" tabindex="-1">
+              <input type="hidden" name="form_type" value="access_request">
+              <input type="hidden" name="_captcha" value="false">
+              <div class="form-group">
+                <label for="req-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="req-name" name="name" required aria-required="true">
+                <div class="field-error" data-for="req-name">This is a required field</div>
+              </div>
+              <div class="form-group">
+                <label for="req-email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="req-email" name="email" required aria-required="true">
+                <div class="field-error" data-for="req-email">This is a required field</div>
+              </div>
+              <div class="form-group">
+                <label for="req-jf-user">Preferred Jellyfin username <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="req-jf-user" name="jellyfin_username" required aria-required="true">
+                <div class="field-error" data-for="req-jf-user">This is a required field</div>
+              </div>
+              <div class="form-group">
+                <label for="req-reason">Your plan <span class="req" aria-hidden="true">*</span></label>
+                <select id="req-reason" name="package" required aria-required="true">
+                  <option value="" disabled selected>Choose a plan…</option>
+                  <option value="Private Media Free (Standard)">Private Media Free (Standard)</option>
+                  <option value="Private Media Donor ($10)">Private Media Donor ($10)</option>
+                  <option value="Private Media Super Donor ($15)">Private Media Super Donor ($15)</option>
+                  <option value="Private Media Mega Donor ($20)">Private Media Mega Donor ($20)</option>
+                </select>
+                <div class="field-error" data-for="req-reason">This is a required field</div>
+              </div>
+              <div class="form-group">
+                <label for="req-interest">Why are you interested? <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="req-interest" name="interest_reason" required aria-required="true" placeholder="A short, honest reason helps review."></textarea>
+                <div class="field-error" data-for="req-interest">This is a required field</div>
+              </div>
+              <div class="form-group">
+                <label for="req-use">Intended use <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="req-use" name="intended_use" required aria-required="true" placeholder="How you plan to use the library."></textarea>
+                <div class="field-error" data-for="req-use">This is a required field</div>
+              </div>
+              <div class="form-group">
+                <label for="req-notes">Notes <span style="color:var(--muted);font-weight:500">(optional)</span></label>
+                <textarea id="req-notes" name="notes"></textarea>
+              </div>
+              <div class="form-actions"><button type="submit" class="btn btn-primary form-submit-btn">Submit request →</button></div>
+              </fieldset>
+            </form>
+          </div>
+          <div>
+            <div class="access-box">
+              <h2 style="font-size:1.25rem;margin-bottom:8px">What happens after you apply</h2>
+              <ol class="steps">
+                <li><strong>Send your application.</strong> Choose a plan, enter your details, and tell us briefly why you want access.</li>
+                <li><strong>We review it.</strong> We check each application. We may decline incomplete requests.</li>
+                <li><strong>We email you.</strong> If approved, we email your sign-in details and setup instructions.</li>
+              </ol>
+            </div>
+            <div class="btc-box">
+              <div class="btc-head">
+                <span class="btc-logo" aria-hidden="true">₿</span>
+                <h2 style="font-size:1.1rem;margin:0">Bitcoin donations</h2>
+              </div>
+              <p style="color:var(--muted);font-size:14px;margin-top:6px">Optional support for infrastructure. Donations do not guarantee approval.</p>
+              <div class="btc-addr">31w5uxRafTcHpH5XRvFPQZmhHacehEDZEM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span><span class="word">NEBULA</span><span class="sub">SERVICES</span></a>
+        <div class="footer-links">
+          <a href="status.html">Status</a>
+          <a href="legal.html">Legal</a>
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nebula Services</span>
+        <span>Private · Access for approved individuals only</span>
+        <a href="privacy.html">Privacy Policy →</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js" defer></script>
+  <script src="forms.js" defer></script>
+  <script>
+    (function () {
+      var launchMs = Date.parse('2026-12-21T05:00:00.000Z');
+      var fieldset = document.getElementById('accessFieldset');
+      var notice = document.getElementById('accessLockNotice');
+      var formNotice = document.querySelector('#accessFormCard .form-notice');
+      function unlock() {
+        if (fieldset) fieldset.disabled = false;
+        if (notice) notice.hidden = true;
+        if (formNotice) formNotice.hidden = false;
+        var card = document.getElementById('accessFormCard');
+        if (card) card.classList.remove('form-locked');
+      }
+      if (Date.now() >= launchMs) unlock();
+      else {
+        var t = setInterval(function () {
+          if (Date.now() >= launchMs) { unlock(); clearInterval(t); }
+        }, 1000);
+      }
+    })();
+    (function () {
+      var form = document.getElementById('accessForm');
+      if (!form) return;
+      var requiredIds = ['req-name', 'req-email', 'req-jf-user', 'req-reason', 'req-interest', 'req-use'];
+      function clearError(el) {
+        if (!el) return;
+        el.classList.remove('is-invalid');
+        var err = form.querySelector('.field-error[data-for="' + el.id + '"]');
+        if (err) err.classList.remove('show');
+      }
+      function showError(el, message) {
+        if (!el) return;
+        el.classList.add('is-invalid');
+        var err = form.querySelector('.field-error[data-for="' + el.id + '"]');
+        if (err) { err.textContent = message || 'This is a required field'; err.classList.add('show'); }
+      }
+      function isEmpty(el) { return !(el && (el.value || '').trim()); }
+      function validateEmail(el) {
+        var v = (el.value || '').trim();
+        if (!v) return 'This is a required field';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Please enter a valid email address';
+        return null;
+      }
+      requiredIds.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', function () { clearError(el); });
+        el.addEventListener('change', function () { clearError(el); });
+      });
+      form.addEventListener('submit', function (e) {
+        var firstInvalid = null;
+        requiredIds.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          if (id === 'req-email') {
+            var msg = validateEmail(el);
+            if (msg) { showError(el, msg); if (!firstInvalid) firstInvalid = el; }
+            else clearError(el);
+          } else if (isEmpty(el)) {
+            showError(el);
+            if (!firstInvalid) firstInvalid = el;
+          } else clearError(el);
+        });
+        if (firstInvalid) {
+          e.preventDefault();
+          firstInvalid.focus();
+          firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

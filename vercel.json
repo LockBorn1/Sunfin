@@ -1,0 +1,19 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/status",
+      "destination": "https://nebulamediaservices.statuspage.io/api/v2/summary.json"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/status",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=15, s-maxage=30, stale-while-revalidate=120"
+        }
+      ]
+    }
+  ]
+}

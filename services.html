@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030712">
+  <meta name="description" content="Explore Nebula Services plans, private media access, and the infrastructure behind the service.">
+  <title>Services & Plans · Nebula Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    @media (max-width: 720px) { .pkg-grid { grid-template-columns: 1fr; } }
+    .pkg-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .pkg-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+    .pkg-card.featured {
+      border-color: color-mix(in srgb, var(--blue) 45%, var(--line));
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 20%, transparent);
+    }
+    .pkg-card .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+    .pkg-card .price {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(110deg, var(--purple), var(--blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .pkg-card h3 { margin: 0; font-size: 1.2rem; }
+    .pkg-card p { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0; }
+    .pkg-card ul { margin: 8px 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .pkg-card ul li { margin-bottom: 7px; }
+    .pkg-card .cta { margin-top: 16px; }
+    .anchor-nav {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px;
+    }
+    .anchor-nav a {
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--line-strong); color: var(--muted);
+    }
+    .anchor-nav a:hover { color: var(--text); border-color: var(--blue); }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="logo" aria-hidden="true"></span>
+        <span class="word">NEBULA</span>
+        <span class="sub">SERVICES</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="services.html" class="is-active">Services & Plans</a>
+        <a href="access.html">Access</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Choose theme" title="Themes"></button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><i aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+  <nav class="nav-drawer" aria-label="Mobile">
+    <a href="services.html" class="is-active">Services & Plans</a>
+    <a href="access.html">Access</a>
+    <a href="support.html">Support</a>
+    <a href="about.html">About</a>
+    <a href="status.html">Status</a>
+    <button type="button" id="themeToggleDrawer" class="drawer-theme-btn">Theme</button>
+  </nav>
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="kicker">Services & Plans</div>
+        <h1>Private media<br><span class="grad">services and plans.</span></h1>
+        <p class="lead">See what the service includes, compare plans, and learn how to get access.</p>
+        <div class="anchor-nav">
+          <a href="#services">Services</a>
+          <a href="#plans">Plans</a>
+          <a href="#requests">How requests work</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" style="padding-top:12px">
+      <div class="wrap">
+        <div class="kicker">Platform</div>
+        <h2>Core services</h2>
+        <p class="lead" style="margin-bottom:28px">These services are only available to people whose accounts have been approved. You must request access first.</p>
+        <div class="cards-2">
+          <article class="card">
+            <div class="card-icon">✧</div>
+            <h3>Jellyfin library</h3>
+            <p>Watch movies and shows from the shared Jellyfin library in a web browser or supported app. Approved requests may be added to the library for everyone. They are not private downloads.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">◈</div>
+            <h3>Cloudflare Access</h3>
+            <p>Before the library opens, Cloudflare checks that you are using the email address we approved. You must use that same email address each time you sign in.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">◎</div>
+            <h3>Cloudflare One (WARP)</h3>
+            <p>WARP is optional on computers and can help you connect from phones or networks that block access to the library. Set it up with the organization name <strong>nebulaservices</strong> and your approved email. Approved users receive setup instructions by email.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">▣</div>
+            <h3>Manual review & support</h3>
+            <p>Your account only gives you access to the media library. It does not give you access to server settings or admin tools. Contact Support if you need help with your account.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="plans">
+      <div class="wrap">
+        <div class="kicker">Plans</div>
+        <h2>Package tiers</h2>
+        <p class="lead">Every approved account can watch what is already in the library. Paid plans also let you request a set number of shows and movies each month. Requests are reviewed before they are added.</p>
+        <div class="pkg-grid">
+          <article class="pkg-card">
+            <div class="price">Free</div>
+            <h3>Standard</h3>
+            <p>Watch the existing library. This plan does not include requests.</p>
+            <ul>
+              <li>Watch all movies and shows already in the library</li>
+              <li>Sign in through your approved email</li>
+              <li>Optional WARP setup for phones</li>
+              <li><strong>No media requests</strong> — view-only</li>
+            </ul>
+            <div class="cta"><a class="btn btn-ghost" href="access.html?plan=standard">Request this plan →</a></div>
+          </article>
+          <article class="pkg-card">
+            <div class="price">$10</div>
+            <h3>Donor</h3>
+            <p>Request a few new titles each month.</p>
+            <ul>
+              <li>Everything in Standard</li>
+              <li>Up to <strong>1 show</strong> and <strong>3 movies</strong> per month</li>
+              <li>Approved requests are added to the shared library</li>
+              <li>Wait times vary with the number of pending requests.</li>
+            </ul>
+            <div class="cta"><a class="btn btn-ghost" href="access.html?plan=donor">Request this plan →</a></div>
+          </article>
+          <article class="pkg-card featured">
+            <span class="badge">Popular</span>
+            <div class="price">$15</div>
+            <h3>Super Donor</h3>
+            <p>For people who request new titles more often.</p>
+            <ul>
+              <li>Everything in Standard</li>
+              <li>Up to <strong>3 shows</strong> and <strong>10 movies</strong> per month</li>
+              <li>Requests are reviewed and added to the shared library</li>
+              <li>Wait times depend on request volume.</li>
+            </ul>
+            <div class="cta"><a class="btn btn-primary" href="access.html?plan=super-donor">Request this plan →</a></div>
+          </article>
+          <article class="pkg-card">
+            <div class="price">$20</div>
+            <h3>Mega Donor</h3>
+            <p>The largest monthly request limit.</p>
+            <ul>
+              <li>Everything in Standard</li>
+              <li>Up to <strong>5 shows</strong> and <strong>20 movies</strong> per month</li>
+              <li>All requests are reviewed and added to the shared library, not sent as personal copies</li>
+              <li>Wait times depend on request volume.</li>
+            </ul>
+            <div class="cta"><a class="btn btn-ghost" href="access.html?plan=mega-donor">Request this plan →</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="requests">
+      <div class="wrap">
+        <div class="kicker">Requests</div>
+        <h2>How media requests work</h2>
+        <div class="cards-2" style="margin-top:24px">
+          <article class="card">
+            <h3>Shared, not personal</h3>
+            <p>When a request is approved, it may be added to the shared library for everyone. It is not a private copy just for you.</p>
+          </article>
+          <article class="card">
+            <h3>Review required</h3>
+            <p>We review every request. We may decline requests that are incomplete or already in the library. Your request limit resets each month, and unused requests do not carry over.</p>
+          </article>
+        </div>
+        <div class="panel" style="margin-top:36px">
+          <div class="kicker">Next steps</div>
+          <h2>Ready to apply or connect?</h2>
+          <p>New users can choose a plan and apply on the Access page. If you are already approved, follow the Instructions page. Contact Support if you have questions.</p>
+          <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px">
+            <a class="btn btn-primary" href="access.html">Request access</a>
+            <a class="btn btn-ghost" href="support.html">Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span><span class="word">NEBULA</span><span class="sub">SERVICES</span></a>
+        <div class="footer-links">
+          <a href="status.html">Status</a>
+          <a href="legal.html">Legal</a>
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nebula Services</span>
+        <span>Private · Access for approved individuals only</span>
+        <a href="privacy.html">Privacy Policy →</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js" defer></script>
+</body>
+</html>

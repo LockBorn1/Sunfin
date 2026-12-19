@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030712">
+  <meta name="description" content="Nebula Services — private media library. Applications open December 21, 2026.">
+  <title>Nebula Services — Private Media & Infrastructure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hero-anim { position: relative; overflow: hidden; padding: 96px 0 72px; }
+    .fade-up { opacity: 0; transform: translateY(22px); animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .fade-up.d1 { animation-delay: 0.08s; } .fade-up.d2 { animation-delay: 0.2s; } .fade-up.d3 { animation-delay: 0.34s; }
+    .fade-up.d4 { animation-delay: 0.48s; } .fade-up.d5 { animation-delay: 0.62s; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .grad-shift { background: linear-gradient(110deg, var(--purple), var(--blue), var(--purple)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gradShift 6s ease-in-out infinite; }
+    @keyframes gradShift { 0%, 100% { background-position: 0% center; } 50% { background-position: 100% center; } }
+    .pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+    @keyframes pulseDot { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 50%, transparent); } 50% { box-shadow: 0 0 0 8px transparent; } }
+    .home-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+    .home-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px 22px; transition: transform 0.2s, border-color 0.2s; }
+    .home-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+    .home-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .home-card p { color: var(--muted); font-size: 14px; margin: 0; line-height: 1.6; }
+    .pkg-mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+    .pkg-mini a { display: block; padding: 20px 16px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--surface); text-align: center; transition: border-color 0.15s, transform 0.15s; }
+    .pkg-mini a:hover { border-color: var(--blue); transform: translateY(-2px); }
+    .pkg-mini .price { font-family: var(--display); font-weight: 800; font-size: 1.25rem; background: linear-gradient(110deg, var(--purple), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .pkg-mini .name { font-weight: 600; font-size: 14px; margin-top: 6px; }
+    .pkg-mini .hint { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 20px 32px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+    .trust-row strong { color: var(--text); font-weight: 600; }
+    @media (max-width: 900px) { .home-cards { grid-template-columns: 1fr; } .pkg-mini { grid-template-columns: 1fr 1fr; } .hero-anim { padding: 72px 0 52px; } }
+    @media (min-width: 901px) and (max-width: 1100px) { .home-cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .pkg-mini { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .fade-up { opacity: 1; transform: none; animation: none; } .grad-shift, .pulse-dot { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span><span class="word">NEBULA</span><span class="sub">SERVICES</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="services.html">Services & Plans</a>
+        <a href="access.html">Access</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Choose theme" title="Themes"></button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><i aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+  <nav class="nav-drawer" aria-label="Mobile">
+    <a href="services.html">Services & Plans</a>
+    <a href="access.html">Access</a>
+    <a href="support.html">Support</a>
+    <a href="about.html">About</a>
+    <a href="status.html">Status</a>
+    <button type="button" id="themeToggleDrawer" class="drawer-theme-btn">Theme</button>
+  </nav>
+  <main>
+    <section class="hero-anim">
+      <div class="wrap" style="position:relative;z-index:1">
+        <div class="hero-eyebrow fade-up d1"><span class="dot pulse-dot"></span> Launching December 21, 2026 · 12:00 AM EST</div>
+        <h1 class="fade-up d2">Your private<br>media <span class="grad-shift">universe.</span></h1>
+        <p class="lead fade-up d3">A private movie and TV library built for people who want more control and less cost than traditional streaming. Watch in your browser or a supported app. Applications open at launch. The initial beta is limited to 50 users.</p>
+        <div class="hero-actions fade-up d4">
+          <a class="btn btn-primary" href="#launch">Countdown to launch →</a>
+          <a class="btn btn-ghost" href="services.html">View Plans →</a>
+        </div>
+        <div class="launch-banner fade-up d5" id="launch" data-launch="2026-12-21T05:00:00.000Z">
+          <div class="launch-banner-copy">
+            <div class="kicker">Official launch</div>
+            <h2>Access requests open Dec 21, 2026 at 12:00 AM EST</h2>
+            <p>We are finishing the media server and final security checks. Applications open at launch for an initial beta of just 50 users. Every application is reviewed, and submission does not guarantee acceptance.</p>
+          </div>
+          <div class="countdown" role="timer" aria-live="polite" aria-label="Time remaining until launch">
+            <div class="countdown-unit"><strong data-unit="days">--</strong><span>Days</span></div>
+            <div class="countdown-unit"><strong data-unit="hours">--</strong><span>Hours</span></div>
+            <div class="countdown-unit"><strong data-unit="mins">--</strong><span>Mins</span></div>
+            <div class="countdown-unit"><strong data-unit="secs">--</strong><span>Secs</span></div>
+          </div>
+        </div>
+        <p class="launch-note fade-up d5">Applications are <strong>closed until launch</strong>. The first 50 beta places are limited and subject to review. We may decline applications that do not meet our acceptance standards.</p>
+        <div class="beta-notice fade-up d5"><span class="beta-count">50</span><div><strong>Limited initial beta</strong><p>We are initially accepting up to 50 users. Applications are reviewed individually; places are not guaranteed and we may decline applications that do not meet our acceptance standards.</p></div></div>
+        <div class="hero-meta fade-up d5">
+          <div><strong>Jellyfin</strong><span>Private movie and TV library</span></div>
+          <div><strong>Cloudflare Access</strong><span>Email sign-in protection</span></div>
+          <div><strong>Applications reviewed manually</strong><span>No self-service accounts</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px">
+      <div class="wrap">
+        <div class="kicker">Why members join</div>
+        <h2>Better value than<br><span class="grad">another streaming bill.</span></h2>
+        <p class="lead" style="margin-bottom:8px">One private library. One login. No rotating catalogs that remove the show you were mid-season on. Built for people who want reliability, privacy, and room to request what they actually watch.</p>
+        <div class="home-cards">
+          <article class="home-card">
+            <h3>Lower monthly cost</h3>
+            <p>A standard Netflix-style plan often runs $15–$23/month per household. Nebula’s free tier covers the existing library; paid plans start at $10 and add request quotas — so many members spend less while keeping more control.</p>
+          </article>
+          <article class="home-card">
+            <h3>You help shape the library</h3>
+            <p>Paid members can request shows and movies. Approved titles can be added for everyone. No algorithm guessing — real requests from real people.</p>
+          </article>
+          <article class="home-card">
+            <h3>Private by design</h3>
+            <p>Cloudflare Access gates every session. Only approved emails get in. No public signup, no shared “family plans” that leak, no random trial accounts.</p>
+          </article>
+          <article class="home-card">
+            <h3>Watch how you want</h3>
+            <p>Browser playback or supported apps. Optional WARP for phones or restricted networks. Approved users receive step-by-step setup instructions by email.</p>
+          </article>
+          <article class="home-card">
+            <h3>Stable library, not a roulette wheel</h3>
+            <p>Titles stay until there is a reason to change them. You are not paying to re-discover the same catalog every few months.</p>
+          </article>
+          <article class="home-card">
+            <h3>Human review, not a queue bot</h3>
+            <p>Every application is reviewed by hand. That keeps the community intentional and the service focused on people who will actually use it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="kicker">Plans</div>
+        <h2>Simple tiers.<br><span class="grad">Clear limits.</span></h2>
+        <p class="lead">Every approved user can watch the current library. Paid plans also include a monthly limit for requesting new shows and movies. See Services & Plans for details.</p>
+        <div class="pkg-mini">
+          <a href="services.html#plans"><div class="price">Free</div><div class="name">Standard</div><div class="hint">Access the existing library</div></a>
+          <a href="services.html#plans"><div class="price">$10</div><div class="name">Donor</div><div class="hint">1 show · 3 movies per month</div></a>
+          <a href="services.html#plans"><div class="price">$15</div><div class="name">Super Donor</div><div class="hint">3 shows · 10 movies per month</div></a>
+          <a href="services.html#plans"><div class="price">$20</div><div class="name">Mega Donor</div><div class="hint">5 shows · 20 movies per month</div></a>
+        </div>
+        <div class="trust-row">
+          <span><strong>Shared library</strong> — requests join the collection for everyone</span>
+          <span><strong>Manual review</strong> — every request is checked</span>
+          <span><strong>No rollover</strong> — unused quota resets monthly</span>
+        </div>
+        <p style="margin-top:28px"><a class="btn btn-ghost" href="services.html">Full Services & Plans →</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap contact-row">
+        <div>
+          <div class="kicker">Next step</div>
+          <h2>Launch is almost here.</h2>
+          <p class="lead" style="margin-bottom:0">Applications open Dec 21, 2026 at 12:00 AM EST. The initial beta is limited to 50 approved users. Applications are reviewed individually, and some may be declined if they do not meet our acceptance standards. Approved users will receive sign-in details and setup instructions by email.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn btn-primary" href="#launch">View countdown →</a>
+          <a class="btn btn-ghost" href="services.html">View plans</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span><span class="word">NEBULA</span><span class="sub">SERVICES</span></a>
+        <div class="footer-links">
+          <a href="status.html">Status</a>
+          <a href="legal.html">Legal</a>
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nebula Services</span>
+        <span>Private · Access for approved individuals only</span>
+        <a href="privacy.html">Privacy Policy →</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js" defer></script>
+  <script>
+    (function () {
+      var root = document.querySelector('[data-launch]');
+      if (!root) return;
+      var launchMs = Date.parse(root.getAttribute('data-launch'));
+      if (!launchMs) return;
+      var units = {
+        days: root.querySelector('[data-unit="days"]'),
+        hours: root.querySelector('[data-unit="hours"]'),
+        mins: root.querySelector('[data-unit="mins"]'),
+        secs: root.querySelector('[data-unit="secs"]')
+      };
+      function tick() {
+        var diff = launchMs - Date.now();
+        if (diff <= 0) {
+          units.days.textContent = '00'; units.hours.textContent = '00'; units.mins.textContent = '00'; units.secs.textContent = '00';
+          var note = document.querySelector('.launch-note');
+          if (note) note.innerHTML = 'Applications are <strong>open</strong>. <a class="link" href="access.html">Request access now →</a>';
+          var btn = document.querySelector('.hero-actions .btn-primary');
+          if (btn) { btn.href = 'access.html'; btn.textContent = 'Request Access →'; }
+          return;
+        }
+        var s = Math.floor(diff / 1000);
+        var d = Math.floor(s / 86400); s -= d * 86400;
+        var h = Math.floor(s / 3600); s -= h * 3600;
+        var m = Math.floor(s / 60); s -= m * 60;
+        units.days.textContent = String(d).padStart(2, '0'); units.hours.textContent = String(h).padStart(2, '0'); units.mins.textContent = String(m).padStart(2, '0'); units.secs.textContent = String(s).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
